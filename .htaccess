@@ -1,0 +1,15 @@
+# LabaMetric — halaman aplikasi dipindah ke pages/
+# URL lama di root (misal /dashboard.php) otomatis diarahkan ke /pages/dashboard.php
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Aplikasi berjalan di http://localhost/labametric (Laragon)
+  RewriteBase /labametric/
+
+  # Lewati file/folder yang benar-benar ada di root (index.php, koneksi.php, assets, dst.)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Arahkan file .php level root ke pages/ (query string ikut terbawa)
+  RewriteRule ^([\w-]+\.php)$ pages/$1 [R=302,L]
+</IfModule>

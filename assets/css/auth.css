@@ -1,0 +1,729 @@
+﻿/* ==========================================================================
+   LABAMETRIC — AUTH (login / register)
+   Layout dua panel mengikuti referensi visual: panel kiri hitam berisi
+   ilustrasi kartu yang direkreasi dengan CSS, panel kanan putih berisi form.
+   Semua warna berasal dari token --auth-* di assets/css/style.css.
+   Scope hanya .auth-page (halaman login dan register).
+   ========================================================================== */
+
+.auth-page {
+  display: block;
+  background-color: var(--auth-bg);
+  color: var(--auth-text);
+  min-height: 100dvh;
+}
+
+.auth-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 20px;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 1180px;
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--auth-surface);
+  border-radius: var(--auth-shell-radius);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Panel kiri — ilustrasi
+   -------------------------------------------------------------------------- */
+
+.auth-showcase {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--auth-showcase);
+  min-height: 720px;
+}
+
+/* Bentuk logam dekoratif (tanpa gambar, dibentuk dari border + bayangan) */
+.showcase-orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 18px solid var(--auth-text-secondary);
+  box-shadow:
+    inset 0 0 0 7px var(--auth-showcase),
+    var(--auth-orb-shadow);
+  z-index: 1;
+}
+
+.showcase-orb--top {
+  width: 96px;
+  height: 96px;
+  top: 6%;
+  left: 6%;
+  transform: rotate(-28deg) scaleY(0.52);
+}
+
+.showcase-orb--bottom {
+  width: 132px;
+  height: 132px;
+  bottom: 6%;
+  right: 5%;
+  transform: rotate(-18deg) scaleY(0.58);
+}
+
+.showcase-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Kartu utama: tampilan "kelola keuangan" */
+.showcase-app {
+  position: absolute;
+  left: 13%;
+  top: 17%;
+  width: 53%;
+  height: 60%;
+  background-color: var(--auth-surface);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--auth-app-shadow);
+}
+
+.app-top {
+  position: relative;
+  height: 42%;
+  padding: 20px;
+  background-color: var(--auth-showcase-pink);
+}
+
+.app-pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--auth-surface);
+  color: var(--auth-showcase-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-bars {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 62px;
+}
+
+.app-bars i {
+  display: block;
+  width: 12px;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--auth-surface);
+  opacity: 0.75;
+}
+
+.app-bars i:nth-child(1) { height: 26px; }
+.app-bars i:nth-child(2) { height: 46px; }
+.app-bars i:nth-child(3) { height: 34px; }
+.app-bars i:nth-child(4) { height: 58px; }
+
+.app-mini-tag {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  width: 72px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: var(--auth-surface);
+  opacity: 0.65;
+}
+
+.app-body {
+  padding: 22px 20px;
+}
+
+.app-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--auth-primary);
+  margin-bottom: 10px;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--auth-showcase-ink);
+  margin-bottom: 16px;
+}
+
+.app-meta {
+  font-size: 11px;
+  color: var(--auth-muted);
+}
+
+/* Kartu mengambang: Total Laba */
+.showcase-metric {
+  position: absolute;
+  left: 52%;
+  top: 19%;
+  width: 42%;
+  padding: 16px 18px;
+  background-color: var(--auth-surface);
+  border-radius: 16px;
+  box-shadow: var(--auth-card-shadow);
+  z-index: 4;
+}
+
+.metric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--auth-showcase-ink);
+}
+
+.metric-date {
+  font-size: 10px;
+  color: var(--auth-muted);
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--auth-showcase-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metric-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: var(--auth-showcase-green);
+  color: var(--auth-surface);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.metric-bar {
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--auth-showcase-line);
+  overflow: hidden;
+}
+
+.metric-bar::after {
+  content: "";
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--auth-primary);
+}
+
+/* Kartu mengambang: panel biru */
+.showcase-lesson {
+  position: absolute;
+  left: 34%;
+  top: 32%;
+  width: 50%;
+  height: 31%;
+  padding: 18px;
+  background-color: var(--auth-showcase-blue);
+  border-radius: 20px;
+  box-shadow: var(--auth-card-shadow);
+  z-index: 3;
+}
+
+.lesson-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--auth-surface);
+  color: var(--auth-showcase-ink);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.lesson-canvas {
+  position: relative;
+  height: calc(100% - 38px);
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--auth-surface);
+}
+
+.lc-row {
+  height: 7px;
+  border-radius: 4px;
+  background-color: var(--auth-showcase-line);
+  margin-bottom: 9px;
+}
+
+.lc-row--short { width: 58%; }
+
+.lc-block {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 34%;
+  height: 46%;
+  border-radius: 10px;
+  background-color: var(--auth-showcase-yellow);
+}
+
+.lc-line {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-line i {
+  display: block;
+  height: 9px;
+  border-radius: 4px;
+  background-color: var(--auth-showcase-blue);
+}
+
+/* Kartu mengambang: Pengguna Puas */
+.showcase-rating {
+  position: absolute;
+  left: 11%;
+  bottom: 11%;
+  width: 38%;
+  padding: 15px 16px;
+  background-color: var(--auth-primary);
+  border-radius: 14px;
+  box-shadow: var(--auth-card-shadow);
+  color: var(--auth-surface);
+  z-index: 5;
+}
+
+.rating-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.rating-score {
+  font-size: 10px;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.rating-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.rating-avatars span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--auth-primary);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--auth-showcase-ink);
+  background-color: var(--auth-showcase-pink);
+}
+
+.rating-avatars span:nth-child(2) { background-color: var(--auth-showcase-yellow); }
+.rating-avatars span:nth-child(3) { background-color: var(--auth-showcase-blue); }
+.rating-avatars span:nth-child(4) { background-color: var(--auth-showcase-line); }
+.rating-avatars span:nth-child(5) { background-color: var(--auth-success-soft); }
+
+.rating-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background-color: var(--auth-surface);
+  color: var(--auth-primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Panel kanan — formulir
+   -------------------------------------------------------------------------- */
+
+.auth-pane {
+  display: flex;
+  align-items: center;
+  background-color: var(--auth-surface);
+}
+
+.auth-pane-inner {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 44px 24px;
+}
+
+.auth-wordmark {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--auth-text);
+  margin-bottom: 40px;
+}
+
+.auth-kicker {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--auth-primary);
+  margin-bottom: 12px;
+}
+
+.auth-headline {
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--auth-text);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.auth-headline span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Alert */
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--auth-text);
+  background-color: var(--auth-surface);
+}
+
+.auth-alert svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.auth-alert-danger {
+  border-color: var(--auth-danger-border);
+  background-color: var(--auth-danger-soft);
+}
+.auth-alert-danger svg { color: var(--auth-danger); }
+
+.auth-alert-success {
+  border-color: var(--auth-success-border);
+  background-color: var(--auth-success-soft);
+}
+.auth-alert-success svg { color: var(--auth-success); }
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--auth-text);
+}
+
+.field-label .required {
+  color: var(--auth-danger);
+  margin-left: 2px;
+}
+
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.field-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--auth-text);
+  background-color: var(--auth-surface);
+  border: 1px solid var(--auth-border);
+  border-radius: var(--auth-field-radius);
+  outline: none;
+  transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.field-wrap .field-input {
+  padding-right: 44px;
+}
+
+.field-input::placeholder {
+  color: var(--auth-muted);
+}
+
+.field-input:hover {
+  border-color: var(--auth-border-hover);
+}
+
+.field-input:focus {
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 3px var(--auth-primary-soft);
+}
+
+/* Ikon mata toggle kata sandi */
+.password-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--auth-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+}
+
+.password-eye:hover { color: var(--auth-primary); }
+.password-eye svg { width: 100%; height: 100%; display: block; }
+
+/* Baris bantu (ingat saya / lupa sandi) */
+.auth-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 0 0;
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--auth-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--auth-primary);
+  cursor: pointer;
+}
+
+.auth-forgot-link {
+  font-size: 12.5px;
+  color: var(--auth-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-forgot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Tombol utama */
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 1px solid var(--auth-primary);
+  border-radius: var(--auth-field-radius);
+  background-color: var(--auth-primary);
+  color: var(--auth-surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1), opacity 160ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.auth-submit:hover:not(:disabled) {
+  background-color: var(--auth-primary-hover);
+  border-color: var(--auth-primary-hover);
+}
+
+.auth-submit:active:not(:disabled) { transform: translateY(1px); }
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-loader {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  animation: auth-spin 0.8s linear infinite;
+}
+
+.btn-loader svg { width: 100%; height: 100%; display: block; }
+
+@keyframes auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Catatan bawah form */
+.auth-bottom-note {
+  font-size: 13px;
+  color: var(--auth-muted);
+  text-align: center;
+  margin: 36px 0 0;
+}
+
+.auth-bottom-note a {
+  color: var(--auth-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-bottom-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-foot {
+  margin-top: 20px;
+  font-size: 11.5px;
+  color: var(--auth-muted);
+  text-align: center;
+}
+
+/* Pemisah (dipakai bila dibutuhkan) */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--auth-muted);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--auth-border);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .auth-panel {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .auth-showcase {
+    min-height: 320px;
+  }
+
+  .showcase-stack {
+    transform: scale(0.72);
+    transform-origin: center center;
+    inset: -14% 0;
+  }
+
+  .auth-pane-inner {
+    max-width: 440px;
+    padding: 40px 28px 48px;
+  }
+
+  .auth-wordmark { margin-bottom: 32px; }
+  .auth-headline { margin-bottom: 28px; }
+  .auth-bottom-note { margin-top: 40px; }
+}
+
+@media (max-width: 560px) {
+  .auth-stage { padding: 0; }
+
+  .auth-panel { border-radius: 0; }
+
+  .auth-showcase { min-height: 250px; }
+
+  .showcase-stack { transform: scale(0.58); inset: -22% 0; }
+
+  .auth-pane-inner { padding: 32px 20px 40px; }
+
+  .auth-headline { font-size: 34px; }
+  .auth-wordmark { margin-bottom: 28px; }
+  .auth-bottom-note { margin-top: 32px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .auth-submit,
+  .field-input,
+  .password-eye,
+  .auth-forgot-link,
+  .auth-bottom-note a {
+    transition-duration: 0.01ms !important;
+  }
+  .btn-loader { animation: none !important; }
+}

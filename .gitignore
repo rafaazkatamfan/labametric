@@ -1,0 +1,22 @@
+# Kredensial & konfigurasi lokal — JANGAN pernah di-commit.
+.env
+.env.*
+!.env.example
+
+# Dependensi (bisa dibuat ulang dari composer.json / package.json)
+vendor/
+node_modules/
+video/node_modules/
+
+# File sementara / editor
+~$*
+*.tmp
+*.log
+.DS_Store
+
+# Arsip lama: mock, migrasi sekali pakai, dan skrip test dengan password default.
+# Tidak dipublikasikan ke repo publik.
+archive/
+
+# Debug frame hasil render (cover.png & mp4 tetap disertakan)
+video/out/frame-*.png
