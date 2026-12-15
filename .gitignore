@@ -18,5 +18,6 @@ video/node_modules/
 # Tidak dipublikasikan ke repo publik.
 archive/
 
-# Debug frame hasil render (cover.png & mp4 tetap disertakan)
+# Debug frame & file sementara hasil render (cover.png & mp4 tetap disertakan)
 video/out/frame-*.png
+*.remotion-in-progress
