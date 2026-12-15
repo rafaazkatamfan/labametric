@@ -1,4 +1,5 @@
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Subtitles} from '../components/Subtitles';
 import {BrandMark, CLAMP, growX, prog, rise, scaleIn} from '../lib';
 import {C, FONT} from '../theme';
 
@@ -42,6 +43,7 @@ export const Intro = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT, opacity}}>
       <BgBars />
+      <Subtitles scene="intro" bottom={130} onDark />
       <AbsoluteFill
         style={{
           justifyContent: 'center',

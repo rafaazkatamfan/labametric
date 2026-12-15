@@ -1,10 +1,16 @@
-"""Generate voice-over laki-laki (id-ID-ArdiNeural) untuk tiap adegan.
+"""Generate voice-over laki-laki (id-ID-ArdiNeural) + subtitle timing.
 
 Jalankan: python scripts/generate_voice.py
+
+Output:
+- public/audio/<scene>.mp3
+- src/subtitles.ts (timing kalimat dalam frame, sudah termasuk audio offset)
+
 Membutuhkan koneksi internet (Edge TTS).
 """
 
 import asyncio
+import json
 import os
 
 import edge_tts
@@ -12,7 +18,20 @@ from mutagen.mp3 import MP3
 
 VOICE = "id-ID-ArdiNeural"
 RATE = "+5%"
-OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "public", "audio")
+FPS = 30
+ROOT = os.path.dirname(__file__)
+AUDIO_DIR = os.path.join(ROOT, "..", "public", "audio")
+TS_PATH = os.path.join(ROOT, "..", "src", "subtitles.ts")
+
+# Frame awal audio relatif terhadap awal adegan (harus sama dengan Video.tsx).
+AUDIO_START = {
+    "intro": 0,
+    "problem": 4,
+    "dashboard": 4,
+    "transactions": 4,
+    "report": 4,
+    "outro": 4,
+}
 
 LINES = {
     "intro": "LabaMetric. Kelola usaha, tahu ke mana uang pergi.",
@@ -39,13 +58,53 @@ LINES = {
 }
 
 
+async def generate(scene: str, text: str) -> list[dict]:
+    path = os.path.join(AUDIO_DIR, f"{scene}.mp3")
+    sentences: list[dict] = []
+    comm = edge_tts.Communicate(text, VOICE, rate=RATE)
+
+    with open(path, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "SentenceBoundary":
+                start_s = chunk["offset"] / 10_000_000
+                end_s = (chunk["offset"] + chunk["duration"]) / 10_000_000
+                sentences.append(
+                    {
+                        "start": AUDIO_START[scene] + round(start_s * FPS),
+                        "end": AUDIO_START[scene] + round(end_s * FPS),
+                        "text": chunk["text"].strip(),
+                    }
+                )
+
+    dur = MP3(path).info.length
+    print(f"{scene:14s} {dur:5.2f}s  {len(sentences)} subtitle")
+    return sentences
+
+
 async def main() -> None:
-    os.makedirs(OUT_DIR, exist_ok=True)
-    for name, text in LINES.items():
-        path = os.path.join(OUT_DIR, f"{name}.mp3")
-        await edge_tts.Communicate(text, VOICE, rate=RATE).save(path)
-        dur = MP3(path).info.length
-        print(f"{name:14s} {dur:5.2f}s  {path}")
+    os.makedirs(AUDIO_DIR, exist_ok=True)
+    all_subs = {}
+    for scene, text in LINES.items():
+        all_subs[scene] = await generate(scene, text)
+
+    header = (
+        "// AUTO-GENERATED oleh scripts/generate_voice.py — jangan edit manual.\n"
+        "export type SubtitleSegment = {start: number; end: number; text: string};\n"
+        "export type SceneKey = 'intro' | 'problem' | 'dashboard' | 'transactions' | 'report' | 'outro';\n\n"
+        "// Frame awal audio relatif terhadap awal adegan.\n"
+        "export const AUDIO_START: Record<SceneKey, number> = "
+        + json.dumps(AUDIO_START, indent=2)
+        + ";\n\n"
+        "// Timing tiap kalimat (frame relatif terhadap awal adegan).\n"
+        "export const SUBTITLES: Record<SceneKey, SubtitleSegment[]> = "
+        + json.dumps(all_subs, ensure_ascii=False, indent=2)
+        + ";\n"
+    )
+    with open(TS_PATH, "w", encoding="utf-8") as f:
+        f.write(header)
+    print(f"Subtitle ditulis: {TS_PATH}")
 
 
 if __name__ == "__main__":

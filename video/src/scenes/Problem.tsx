@@ -1,4 +1,5 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {Subtitles} from '../components/Subtitles';
 import {Bullet, rise} from '../lib';
 import {C, FONT} from '../theme';
 
@@ -7,6 +8,7 @@ export const Problem = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.inkAlt, fontFamily: FONT}}>
+      <Subtitles scene="problem" bottom={130} onDark />
       <AbsoluteFill style={{justifyContent: 'center', padding: '0 96px'}}>
         <div
           style={{

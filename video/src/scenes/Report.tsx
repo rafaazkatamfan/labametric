@@ -1,5 +1,6 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {AppChrome} from '../components/AppChrome';
+import {Subtitles} from '../components/Subtitles';
 import {Caption, CountUp, SceneHeading, prog, rise, rupiah} from '../lib';
 import {C, FONT} from '../theme';
 
@@ -65,6 +66,7 @@ export const Report = () => {
         justifyContent: 'center',
       }}
     >
+      <Subtitles scene="report" bottom={176} />
       <SceneHeading eyebrow="LAPORAN" title="Angka yang enak dibaca." start={0} />
       <div style={{...rise(frame, 6, 22, 50)}}>
         <AppChrome>

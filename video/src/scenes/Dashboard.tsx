@@ -1,5 +1,6 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {AppChrome} from '../components/AppChrome';
+import {Subtitles} from '../components/Subtitles';
 import {Caption, CountUp, SceneHeading, prog, rise, rupiah} from '../lib';
 import {C, FONT} from '../theme';
 
@@ -211,6 +212,7 @@ export const Dashboard = () => {
         justifyContent: 'center',
       }}
     >
+      <Subtitles scene="dashboard" bottom={176} />
       <SceneHeading eyebrow="DASHBOARD" title="Satu layar, semua angka usaha kamu." start={0} />
       <div style={{...rise(frame, 6, 22, 50)}}>
         <AppChrome>

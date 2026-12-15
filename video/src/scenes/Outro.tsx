@@ -1,4 +1,5 @@
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Subtitles} from '../components/Subtitles';
 import {BrandMark, CLAMP, growX, rise, scaleIn} from '../lib';
 import {C, FONT, SITE_URL} from '../theme';
 
@@ -9,6 +10,7 @@ export const Outro = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, fontFamily: FONT, opacity: out}}>
+      <Subtitles scene="outro" bottom={110} onDark />
       <AbsoluteFill
         style={{
           justifyContent: 'center',

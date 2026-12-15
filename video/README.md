@@ -27,7 +27,10 @@ Chrome Headless Shell. Hasil render ada di folder `out/`:
 ## Audio & QR
 
 - `scripts/generate_voice.py` — membuat voice-over laki-laki (`id-ID-ArdiNeural`)
-  ke `public/audio/*.mp3`. Butuh `pip install edge-tts mutagen` dan internet.
+  ke `public/audio/*.mp3` **dan** timing subtitle ke `src/subtitles.ts`.
+  Butuh `pip install edge-tts mutagen` dan internet.
+- Subtitle diambil dari `SentenceBoundary` Edge TTS, jadi berganti mengikuti
+  suara bukan perkiraan. Komponennya ada di `src/components/Subtitles.tsx`.
 - `scripts/generate_qr.py URL` — membuat `public/qr-app.png` yang menuju URL
   repo GitHub aplikasi. Butuh `pip install "qrcode[pil]"`.
 

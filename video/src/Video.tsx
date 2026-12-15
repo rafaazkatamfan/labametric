@@ -5,6 +5,7 @@ import {Outro} from './scenes/Outro';
 import {Problem} from './scenes/Problem';
 import {Report} from './scenes/Report';
 import {Transactions} from './scenes/Transactions';
+import {AUDIO_START, SceneKey} from './subtitles';
 import {C} from './theme';
 
 // Durasi tiap adegan dalam frame (30 fps). Total = 1710 frame = 57 detik.
@@ -22,9 +23,9 @@ export const DURATION =
   SCENES.intro + SCENES.problem + SCENES.dashboard + SCENES.transactions + SCENES.report + SCENES.outro;
 
 /** Voice-over per adegan (file hasil scripts/generate_voice.py). */
-const Narration = ({file, start, dur}: {file: string; start: number; dur: number}) => (
-  <Sequence from={start} durationInFrames={dur}>
-    <Audio src={staticFile(`audio/${file}.mp3`)} />
+const Narration = ({scene}: {scene: SceneKey}) => (
+  <Sequence from={AUDIO_START[scene]} durationInFrames={SCENES[scene] - AUDIO_START[scene]}>
+    <Audio src={staticFile(`audio/${scene}.mp3`)} />
   </Sequence>
 );
 
@@ -33,27 +34,27 @@ export const LabametricVideo = () => (
     <Series>
       <Series.Sequence durationInFrames={SCENES.intro}>
         <Intro />
-        <Narration file="intro" start={0} dur={SCENES.intro} />
+        <Narration scene="intro" />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.problem}>
         <Problem />
-        <Narration file="problem" start={4} dur={SCENES.problem - 4} />
+        <Narration scene="problem" />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.dashboard}>
         <Dashboard />
-        <Narration file="dashboard" start={4} dur={SCENES.dashboard - 4} />
+        <Narration scene="dashboard" />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.transactions}>
         <Transactions />
-        <Narration file="transactions" start={4} dur={SCENES.transactions - 4} />
+        <Narration scene="transactions" />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.report}>
         <Report />
-        <Narration file="report" start={4} dur={SCENES.report - 4} />
+        <Narration scene="report" />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.outro}>
         <Outro />
-        <Narration file="outro" start={4} dur={SCENES.outro - 4} />
+        <Narration scene="outro" />
       </Series.Sequence>
     </Series>
   </AbsoluteFill>
