@@ -20,4 +20,9 @@ archive/
 
 # Debug frame & file sementara hasil render (cover.png & mp4 tetap disertakan)
 video/out/frame-*.png
+video/out/sub-*.png
+video/out/*-check.png
 *.remotion-in-progress
+
+# Duplikat video di root (file resmi ada di video/out/)
+/labametric-reels.mp4
