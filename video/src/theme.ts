@@ -39,4 +39,4 @@ export const C = {
 export const SITE_URL = 'labametric.id';
 
 // Tujuan QR code di adegan akhir: repo GitHub aplikasi LabaMetric.
-export const APP_REPO_URL = 'https://github.com/';
+export const APP_REPO_URL = 'https://github.com/rafaazkatamfan/labametric';

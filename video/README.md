@@ -1,6 +1,6 @@
 # LabaMetric — Video Reels (Remotion)
 
-Video promosi **LabaMetric** berformat **Instagram Reels (1080×1920, 30 fps, ~54 detik)**.
+Video promosi **LabaMetric** berformat **Instagram Reels (1080×1920, 30 fps, 57 detik)**.
 Isinya bukan rekaman layar, melainkan rekreasi UI dashboard/transaksi/laporan yang
 dibuat ulang sebagai komponen React, sehingga tajam di resolusi berapa pun.
 
